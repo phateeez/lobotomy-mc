@@ -18,12 +18,11 @@ import net.phatetics.lobotomy.LobotomyCraft;
 
 public class ModBlock {
 
-    // บล็อกแรก: เปลี่ยน "test_block" เป็นชื่อที่ต้องการ (ตัวพิมพ์เล็ก ใช้ _ แทนช่องว่าง)
     public static final Block TEST_BLOCK = register(
             "test_block",
             Block::new,
             BlockBehaviour.Properties.of().sound(SoundType.STONE),
-            true
+            false   // ไม่สร้าง BlockItem ให้ เพราะ test_item ทำหน้าที่นี้แทน
     );
 
     private static Block register(String name, Function<BlockBehaviour.Properties, Block> blockFactory,
@@ -31,7 +30,6 @@ public class ModBlock {
         ResourceKey<Block> blockKey = keyOfBlock(name);
         Block block = blockFactory.apply(properties.setId(blockKey));
 
-        // สร้างไอเทมของบล็อกด้วย เพื่อให้ถือและวางได้
         if (shouldRegisterItem) {
             ResourceKey<Item> itemKey = keyOfItem(name);
             BlockItem blockItem = new BlockItem(block, new Item.Properties().setId(itemKey).useBlockDescriptionPrefix());
@@ -50,7 +48,6 @@ public class ModBlock {
     }
 
     public static void registerBlock() {
-        // ใส่บล็อกลงแท็บ Building Blocks ในโหมด Creative
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.BUILDING_BLOCKS)
                 .register(tab -> tab.accept(TEST_BLOCK.asItem()));
     }
