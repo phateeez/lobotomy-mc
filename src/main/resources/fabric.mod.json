@@ -15,12 +15,9 @@
 	"icon": "assets/lobotomy-craft/icon.png",
 	"environment": "*",
 	"entrypoints": {
-		"main": [
-			"net.phatetics.lobotomy.LobotomyCraft"
-		],
-		"fabric-datagen": [
-			"net.phatetics.lobotomy.LobotomyCraftDataGenerator"
-		]
+	"main": ["net.phatetics.lobotomy.LobotomyCraft"],
+	"client": ["net.phatetics.lobotomy.LobotomyCraftClient"],
+	"fabric-datagen": ["net.phatetics.lobotomy.LU8mFhSNiEKty9uBni19MNtRb8YBSJPWRj"]
 	},
 	"mixins": [
 		"lobotomy-craft.mixins.json"
