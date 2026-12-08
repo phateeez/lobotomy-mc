@@ -22,7 +22,14 @@ public class ModBlock {
             "test_block",
             Block::new,
             BlockBehaviour.Properties.of().sound(SoundType.STONE),
-            false   // ไม่สร้าง BlockItem ให้ เพราะ test_item ทำหน้าที่นี้แทน
+            false   // test_item ทำหน้าที่เป็นไอเทมของบล็อกนี้
+    );
+
+    public static final Block LONG_BLOCK = register(
+            "long_block",
+            LongBlock::new,
+            BlockBehaviour.Properties.of().sound(SoundType.WOOD).strength(2.0f).noOcclusion(),
+            true
     );
 
     private static Block register(String name, Function<BlockBehaviour.Properties, Block> blockFactory,
@@ -49,6 +56,9 @@ public class ModBlock {
 
     public static void registerBlock() {
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.BUILDING_BLOCKS)
-                .register(tab -> tab.accept(TEST_BLOCK.asItem()));
+                .register(tab -> {
+                    tab.accept(TEST_BLOCK.asItem());
+                    tab.accept(LONG_BLOCK.asItem());
+                });
     }
 }

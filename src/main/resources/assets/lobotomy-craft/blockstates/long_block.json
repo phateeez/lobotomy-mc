@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "facing=east,part=center":  { "model": "lobotomy-craft:block/long_block" },
+    "facing=south,part=center": { "model": "lobotomy-craft:block/long_block", "y": 90 },
+    "facing=west,part=center":  { "model": "lobotomy-craft:block/long_block", "y": 180 },
+    "facing=north,part=center": { "model": "lobotomy-craft:block/long_block", "y": 270 },
+
+    "facing=east,part=left":   { "model": "lobotomy-craft:block/long_block_empty" },
+    "facing=south,part=left":  { "model": "lobotomy-craft:block/long_block_empty" },
+    "facing=west,part=left":   { "model": "lobotomy-craft:block/long_block_empty" },
+    "facing=north,part=left":  { "model": "lobotomy-craft:block/long_block_empty" },
+
+    "facing=east,part=right":  { "model": "lobotomy-craft:block/long_block_empty" },
+    "facing=south,part=right": { "model": "lobotomy-craft:block/long_block_empty" },
+    "facing=west,part=right":  { "model": "lobotomy-craft:block/long_block_empty" },
+    "facing=north,part=right": { "model": "lobotomy-craft:block/long_block_empty" }
+  }
+}
